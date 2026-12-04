@@ -13,6 +13,15 @@ public class Caja {
     private int numeroCaja;
     private char tipoCaja; 
     private Tiquete tiqueteActual;
+   
+   
+    private int clientesAtendidos = 0;
+    private long segundosTotalesEspera = 0;
+
+    public Caja() {
+    }
+    
+    
 
     // Constructor que inicializa la caja con su número y tipo, sin tiquete asignado
     public Caja(int numeroCaja, char tipoCaja) {
@@ -62,5 +71,25 @@ public class Caja {
     public boolean estaOcupada() {
         return tiqueteActual != null;
     }
+
+    public void AtencionAlCliente(long segundos) {
+    this.clientesAtendidos++;
+    this.segundosTotalesEspera += segundos;
+    }
+
+    public int getClientesAtendidos() {
+    return clientesAtendidos;
+    }
+
+     public long getSegundosTotalesEspera() {
+    return segundosTotalesEspera;
+    }
+    
+     public double getPromedioTiempo() {
+    if (clientesAtendidos == 0) return 0; // Evita dividir entre cero
+    return (double) segundosTotalesEspera / clientesAtendidos;
+}
+ 
+    
     
 }

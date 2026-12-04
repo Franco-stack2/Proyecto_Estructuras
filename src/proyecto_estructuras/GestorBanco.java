@@ -11,6 +11,7 @@ package proyecto_estructuras;
 import java.io.*;
 import javax.swing.JOptionPane;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 public class GestorBanco {
@@ -190,6 +191,21 @@ public class GestorBanco {
         caja.setTiqueteActual(tiquete);
     }
 
+    public void registrarEsperaEnCaja(Caja caja) {
+    Tiquete tiquete = caja.getTiqueteActual();
+    if (tiquete == null) return;
+
+    LocalTime creacion = LocalTime.parse(tiquete.getHoraCreacion(), formatter);
+    LocalTime atencion = LocalTime.parse(tiquete.getHoraAtencion(), formatter);
+
+   
+    long segundosEspera = atencion.toSecondOfDay() - creacion.toSecondOfDay();
+   
+    caja.AtencionAlCliente(segundosEspera); // agarro los segundos para irlos sumando 
+}
+    
+    
+    
   // Obtiene la cola correspondiente según el tipo de tiquete (P, A, B)
   private Cola obtenerColaPorTipo(char tipo) {
     if (tipo == 'P') {
@@ -220,8 +236,8 @@ public class GestorBanco {
             return "#" + c.getNumeroCaja(); 
         }
     }
-
-    return "Por asignar (Espere en fila)";
+  
+    return "";
 }
     // Retorna el nombre asignado al banco
     public String getNombreBanco() {

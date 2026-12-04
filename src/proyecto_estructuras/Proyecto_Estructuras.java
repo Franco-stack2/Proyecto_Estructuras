@@ -47,26 +47,40 @@ public class Proyecto_Estructuras {
     }
 
   
-    public static void menuReportes(Pila p) {
+    public static void menuReportes(GestorBanco gb) {
         String res;
         do {
             // Muestra la ventana de opciones del módulo de reportes
             res = JOptionPane.showInputDialog(" ******* Modulo de Reportes *******\n"
-                    + "1)Mostrar Historial\n2)Tipo de cambio\n3)En proceso\n0)Atras\n\n"
-                    + "ingrese una opcion (0-3)");
+                    + "1)Caja que atendió mayor cantidad de clientes"
+                    + "\n2)Total de clientes atendidos"
+                    + "\n3)Caja que tiene mejor tiempo de atención promedio"
+                    + "\n4) tiempo promedio de atención en general (todas las cajas)"
+                    + "\n5)Tipo de cambio\n0)Atras\n\n"
+                    + "ingrese una opcion (0-5)");
             if (res == null) break;
             
             switch (res) {
                 case "1":
-      
-                    JOptionPane.showMessageDialog(null, "En proceso");
+                    JOptionPane.showMessageDialog(null,AtencionTiquetes.mejorCaja());
+                    
                     break;
                 case "2":
-                    WebScraper.Cambio();
+                    JOptionPane.showMessageDialog(null,"El total de clientes atendidos fue de: "
+                            + ""+AtencionTiquetes.obtenerTotalClientesAtendidos(gb));
                     break;
                 case "3":
-                    JOptionPane.showMessageDialog(null, "En proceso");
+                    JOptionPane.showMessageDialog(null, "La caja con mejor promedio es "
+                           +AtencionTiquetes.cajaMejorTiempoPromedio(gb));
                     break;
+                case "4":
+                    JOptionPane.showMessageDialog(null, "El promedio general de las cajas es de: "
+                            +AtencionTiquetes.promedioGeneral(gb));
+                    break;
+                case "5":
+                      WebScraper.Cambio();
+                    break;
+                    
                 case "0":
                     JOptionPane.showMessageDialog(null, "...");
                     break;
@@ -93,9 +107,6 @@ public class Proyecto_Estructuras {
         
   
         GestorBanco gb = new GestorBanco();
-        Pila p = new Pila();
-        Cola c= new Cola();
-   
         gb.inicializarBanco();
 
         String res;
@@ -113,7 +124,7 @@ public class Proyecto_Estructuras {
                     break;
                 case "2":
       
-                    menuReportes(p);
+                    menuReportes(gb);
                     break;
                 case "0":
                     JOptionPane.showMessageDialog(null, "Cerrando el programa");
