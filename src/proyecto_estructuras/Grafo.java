@@ -32,11 +32,11 @@ public class Grafo {
         
         if (tramite.equals("Depósitos")) {
             if (ma.consultar(0, 3) != 0) {
-                return "Recuerde ofrecer: seguros";
+                return "Puedes obtener seguros";
             }
         } else if (tramite.equals("Retiros")) {
             if (ma.consultar(1, 4) != 0) {
-                return "Recuerde ofrecer: retiro sin tarjeta";
+                return "Puedes hacer retiros sin tarjeta";
             }
         } else if (tramite.equals("Cambio de Divisas")) {
             return null;
