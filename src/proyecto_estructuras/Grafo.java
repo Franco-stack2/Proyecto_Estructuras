@@ -9,7 +9,6 @@ package proyecto_estructuras;
  * @author alfar
  */
 public class Grafo {
-
     private MatAdy ma;
 
     //se declaran los vertices
