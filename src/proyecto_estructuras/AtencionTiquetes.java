@@ -63,9 +63,15 @@ public class AtencionTiquetes {
             
             
             if (!colaAsociada.esVacia()) {
-                    if (tipoCaja == 'P') P++;
-                   else if (tipoCaja == 'A') A++;
-                   else N++;
+                   if (tipoCaja == 'P'){
+                   P++;
+                   }
+                   else if (tipoCaja == 'A'){ 
+                   A++;
+                   }
+                   else {
+                   N++;
+                   }
                 Tiquete siguienteCliente = colaAsociada.desencolar();
                 
                  gestorActual.asignarClienteACaja(cajaActual, siguienteCliente);
