@@ -52,18 +52,20 @@ public class AtencionTiquetes {
             
             if (tipoCaja == 'P') {
                 colaAsociada = colaPreferencial;            
-                P++;
                 
             } else if (tipoCaja == 'A') {
                 colaAsociada = colaRapida;
-                A++;
+         
             } else {
                 colaAsociada = colaNormal;
-                N++;
+       
             }
             
             
             if (!colaAsociada.esVacia()) {
+                    if (tipoCaja == 'P') P++;
+                   else if (tipoCaja == 'A') A++;
+                   else N++;
                 Tiquete siguienteCliente = colaAsociada.desencolar();
                 
                  gestorActual.asignarClienteACaja(cajaActual, siguienteCliente);
