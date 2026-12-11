@@ -9,6 +9,7 @@ package proyecto_estructuras;
  * @author alfar
  */
 public class Grafo {
+
     private MatAdy ma;
 
     //se declaran los vertices
@@ -23,27 +24,32 @@ public class Grafo {
         ma = new MatAdy(5);
 
         //D,S
-        ma.conectar(0, 3, 1);
+        ma.conectar(Depositos, Seguro, 1);
 
         //R,N
-        ma.conectar(1, 4, 1);
+        ma.conectar(Retiros, Sin_Tarjeta, 1);
     }
 
     public String Recordatorio(String tramite) {
+        tramite = tramite.trim();
+
         //la funcion permite comprobar si el tramite deposito tiene conexion con seguros si tiene muestra el mensaje
         if (tramite.equals("Depósitos")) {
-            if (ma.consultar(0, 3) != 0) {
-                return "Recuerde ofrecer: retiro sin tarjeta";
+            if (ma.consultar(Depositos, Seguro) != 0) {
+                return "Recuerde ofrecer: seguros";
             }
+
             //la funcion permite comprobar si el tramite retiros tiene conexion con retiros sin tarjeta si tiene muestra el mensaje
         } else if (tramite.equals("Retiros")) {
-            if (ma.consultar(1, 4) != 0) {
-                return "Recuerde ofrecer: retiros sin tarjeta";
+            if (ma.consultar(Retiros, Sin_Tarjeta) != 0) {
+                return "Recuerde ofrecer: retiro sin tarjeta";
             }
+
             //la funcion indica que no existe ningun recordatorio para cambio de divisas
         } else if (tramite.equals("Cambio de Divisas")) {
             return null;
         }
+
         return null;
     }
 }
