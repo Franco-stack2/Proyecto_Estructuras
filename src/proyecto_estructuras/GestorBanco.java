@@ -133,10 +133,23 @@ public class GestorBanco {
                 return;
             }
 
-            String tramite = JOptionPane.showInputDialog("Ingrese el trámite (Depósitos, Retiros, Cambio de Divisas):");
-            if (tramite == null) {
-                return;
-            }
+            
+         String tramite = JOptionPane.showInputDialog("Ingrese el trámite (Depósitos, Retiros, Cambio de Divisas):");
+if (tramite == null) {
+    return;
+}
+
+String tramiteLimpio = tramite.trim().toLowerCase();
+if (tramiteLimpio.equalsIgnoreCase("depósitos") ||
+   tramiteLimpio.equalsIgnoreCase("depositos")||
+    tramiteLimpio.equalsIgnoreCase("retiros") ||
+    tramiteLimpio.equalsIgnoreCase("cambiodedivisas")) {
+
+    JOptionPane.showMessageDialog(null, "Se le recordará al cajero el tipo de trámite que usted desea");
+} else {
+    JOptionPane.showMessageDialog(null, "Trámite inválido. Debe ingresar: Depósitos, Retiros o Cambio de Divisas.");
+    return;
+}
 
             String tipoStr = JOptionPane.showInputDialog("Ingrese el tipo (solo digite la letra) \n(P: Preferencial, A: Rápido/Un trámite, B: Normal/Dos o más trámites):");
             if (tipoStr == null) {

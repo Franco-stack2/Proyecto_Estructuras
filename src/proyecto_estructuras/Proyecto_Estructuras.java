@@ -80,7 +80,7 @@ public class Proyecto_Estructuras {
                 case "5":
                       WebScraper.Cambio();
                     break;
-                    
+                     
                 case "0":
                     JOptionPane.showMessageDialog(null, "...");
                     break;

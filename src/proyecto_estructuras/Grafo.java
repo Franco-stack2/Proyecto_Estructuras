@@ -31,22 +31,22 @@ public class Grafo {
     }
 
     public String Recordatorio(String tramite) {
-        tramite = tramite.trim();
+        tramite = tramite.trim().toLowerCase();
 
         //la funcion permite comprobar si el tramite deposito tiene conexion con seguros si tiene muestra el mensaje
-        if (tramite.equals("Depósitos")) {
+        if (tramite.equalsIgnoreCase("Depósitos")) {
             if (ma.consultar(Depositos, Seguro) != 0) {
                 return "Recuerde ofrecer: seguros";
             }
 
             //la funcion permite comprobar si el tramite retiros tiene conexion con retiros sin tarjeta si tiene muestra el mensaje
-        } else if (tramite.equals("Retiros")) {
+        } else if (tramite.equalsIgnoreCase("Retiros")) {
             if (ma.consultar(Retiros, Sin_Tarjeta) != 0) {
                 return "Recuerde ofrecer: retiro sin tarjeta";
             }
 
             //la funcion indica que no existe ningun recordatorio para cambio de divisas
-        } else if (tramite.equals("Cambio de Divisas")) {
+        } else if (tramite.equalsIgnoreCase("Cambio de Divisas")) {
             return null;
         }
 
