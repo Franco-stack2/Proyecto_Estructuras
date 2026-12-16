@@ -34,7 +34,7 @@ public class Grafo {
         tramite = tramite.trim().toLowerCase();
 
         //la funcion permite comprobar si el tramite deposito tiene conexion con seguros si tiene muestra el mensaje
-        if (tramite.equalsIgnoreCase("Depósitos")) {
+        if (tramite.equalsIgnoreCase("Depósitos")||tramite.equalsIgnoreCase("Depositos")) {
             if (ma.consultar(Depositos, Seguro) != 0) {
                 return "Recuerde ofrecer: seguros";
             }
