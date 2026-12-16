@@ -29,7 +29,7 @@ public class AtencionTiquetes {
         Cola colaNormal = gestorActual.getColaNormal();
 
         String cajaInput = JOptionPane.showInputDialog("Ingrese el número de caja que finaliza atención:");
-        if (cajaInput == "") {
+        if (cajaInput == "" || cajaInput.trim().isEmpty()) {
             return;
         }
 

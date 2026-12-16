@@ -143,7 +143,9 @@ String tramiteLimpio = tramite.trim().toLowerCase();
 if (tramiteLimpio.equalsIgnoreCase("depósitos") ||
    tramiteLimpio.equalsIgnoreCase("depositos")||
     tramiteLimpio.equalsIgnoreCase("retiros") ||
-    tramiteLimpio.equalsIgnoreCase("cambiodedivisas")) {
+    tramiteLimpio.equalsIgnoreCase("cambiodedivisas")||
+    tramiteLimpio.equalsIgnoreCase("cambio de divisas"))
+    {
 
     JOptionPane.showMessageDialog(null, "Se le recordará al cajero el tipo de trámite que usted desea");
 } else {
